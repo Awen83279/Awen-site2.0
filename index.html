@@ -1,109 +1,258 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Awen 的个人网站</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awen 的个人网站</title>
+<style>
+/* SECTION: base */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff6f9;--card:rgba(255,255,255,.55);--line:#ffd9e6;--ink:#5c4a55;--soft:#a68d99;
+--pink:#ff85ab;--peach:#ffb38a;--mint:#6cc9a8;--lav:#b79cff;
+--grad:linear-gradient(100deg,#ff85ab,#ffb38a 50%,#b79cff);--side:240px}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Yuanti SC","YouYuan","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.8;min-height:100vh;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit;border:none;background:none}
+::selection{background:#ffd6e7}
+/* SECTION: background */
+.bg-layer{position:fixed;inset:0;z-index:-3;background:
+radial-gradient(ellipse 70% 50% at 80% 0%,#ffe9f2,transparent 60%),
+radial-gradient(ellipse 60% 50% at 0% 100%,#eaf7f1,transparent 60%),var(--bg)}
+.bg-blobs{position:fixed;inset:0;z-index:-2;pointer-events:none;filter:blur(60px);opacity:.9}
+.blob{position:absolute;border-radius:50%}
+.blob-1{width:40vmax;height:40vmax;left:-12vmax;top:-12vmax;background:radial-gradient(circle,#ffd6e7,transparent 65%);animation:drift1 20s ease-in-out infinite alternate}
+.blob-2{width:34vmax;height:34vmax;right:-10vmax;top:20vh;background:radial-gradient(circle,#e6ddff,transparent 65%);animation:drift2 26s ease-in-out infinite alternate}
+.blob-3{width:28vmax;height:28vmax;left:26vw;bottom:-12vmax;background:radial-gradient(circle,#d4f5e9,transparent 65%);animation:drift3 30s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+@keyframes drift2{to{transform:translate(-6vmax,-5vmax) scale(.92)}}
+@keyframes drift3{to{transform:translate(5vmax,-7vmax) scale(1.12)}}
+.deco{position:fixed;z-index:-1;pointer-events:none;opacity:.5;animation:bob 5s ease-in-out infinite alternate;font-size:30px}
+.deco-1{left:6%;top:18%;color:var(--pink)}
+.deco-2{right:8%;top:30%;color:var(--lav);animation-delay:1.2s;font-size:24px}
+.deco-3{left:14%;bottom:14%;color:var(--mint);animation-delay:2s;font-size:26px}
+.deco-4{right:14%;bottom:22%;color:var(--peach);animation-delay:.6s}
+@keyframes bob{to{transform:translateY(-16px) rotate(8deg)}}
+/* SECTION: sidebar */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:60;display:flex;flex-direction:column;padding:26px 18px;
+background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+border-right:2px dashed var(--line);transition:transform .3s}
+.sidebar-header{display:flex;align-items:center;gap:12px;padding:4px 6px 20px;border-bottom:2px dashed var(--line)}
+.avatar-mini-wrap{position:relative;width:46px;height:46px;flex:none;border-radius:50%;padding:3px;background:var(--grad)}
+.avatar-mini-inner{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;
+display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--pink)}
+.sidebar-avatar{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.logo{font-size:20px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-sub{display:block;font-size:10px;letter-spacing:2px;color:var(--soft);-webkit-text-fill-color:var(--soft)}
+.nav-links{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.nav-links a{display:flex;align-items:center;gap:10px;padding:11px 16px;min-height:46px;border-radius:999px;
+color:var(--soft);font-size:15px;font-weight:700;border:2px solid transparent;transition:all .2s}
+.nav-links a:hover{color:var(--pink);background:#fff0f5}
+.nav-links a.active{color:#fff;background:var(--grad);box-shadow:0 4px 0 #ffc3d8}
+.nav-ico{font-size:17px}
+.sidebar-foot{margin-top:auto;padding:14px 6px 0;border-top:2px dashed var(--line);font-size:12px;color:var(--soft)}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:6px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:70;width:46px;height:46px;border-radius:16px;font-size:19px;
+background:rgba(255,255,255,.7);border:2px solid var(--line);box-shadow:0 4px 0 #ffe3ee}
+.sidebar-overlay{display:none;position:fixed;inset:0;z-index:55;background:rgba(92,74,85,.35);opacity:0;transition:opacity .3s}
+.sidebar-overlay.show{display:block;opacity:1}
+/* SECTION: layout */
+main{margin-left:var(--side);padding:0 clamp(20px,5vw,60px)}
+.wrap{max-width:860px;margin:0 auto}
+/* SECTION: hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 0 40px;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--pink);
+border:2px dashed #ffbcd4;border-radius:999px;padding:6px 16px;background:#fff0f5;margin-bottom:26px}
+.avatar-ring{position:relative;width:128px;height:128px;margin-bottom:26px}
+.avatar-ring::before{content:"";position:absolute;inset:-5px;border-radius:50%;
+background:conic-gradient(from 0deg,#ff85ab,#ffb38a,#b79cff,#7fd8be,#ff85ab);animation:spin 8s linear infinite}
+.avatar-ring::after{content:"";position:absolute;inset:-15px;border-radius:50%;border:2px dashed #ffc3d8;animation:spin 36s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar-core{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff;
+display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:var(--pink);border:4px solid var(--bg)}
+.avatar{width:100%;height:100%;object-fit:cover}
+.avatar-heart{position:absolute;right:2px;bottom:6px;width:30px;height:30px;border-radius:50%;background:var(--pink);
+color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;border:3px solid var(--bg);z-index:2;animation:pulse 2.4s infinite}
+.hero h1{font-size:clamp(32px,6vw,54px);font-weight:800;line-height:1.3}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-type{margin-top:12px;font-size:clamp(16px,2.4vw,20px);color:var(--soft);min-height:1.8em}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--pink);vertical-align:-2px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tag{font-size:13px;font-weight:700;padding:7px 18px;border-radius:999px;border:2px dashed #ffbcd4;
+background:rgba(255,255,255,.6);color:var(--pink);transition:all .25s}
+.tag:hover{background:#fff0f5;transform:translateY(-3px) rotate(-2deg)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px;font-size:13.5px;color:var(--soft);font-weight:600}
+.scroll-hint{position:absolute;bottom:24px;left:0;font-size:12px;letter-spacing:2px;color:var(--pink);font-weight:700;animation:bob 2.4s ease-in-out infinite alternate}
+/* SECTION: cards */
+.section{padding:24px 0}
+.sec-label{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-num{font-size:13px;font-weight:800;color:var(--pink);letter-spacing:2px}
+.sec-line{flex:1;border-top:2px dashed var(--line)}
+.card{position:relative;border-radius:26px;padding:28px;background:var(--card);border:2px solid var(--line);
+box-shadow:0 6px 0 #ffe3ee;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 10px 0 #ffe3ee}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.card-ico{width:46px;height:46px;border-radius:16px;background:#fff0f5;border:2px dashed #ffbcd4;
+display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.card h2{font-size:21px;font-weight:800}
+.card p{color:var(--soft);font-size:15.5px;margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.card p strong{color:var(--ink);font-weight:700}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:12.5px;font-weight:700;padding:5px 14px;border-radius:999px;color:var(--pink);background:#fff0f5;border:2px dashed #ffbcd4}
+.todo-list{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:12px}
+.todo-list li{display:flex;align-items:flex-start;gap:12px;color:var(--soft);font-size:15.5px}
+.todo-check{width:24px;height:24px;border-radius:50%;flex:none;margin-top:3px;background:#fff0f5;
+border:2px dashed #ffbcd4;display:flex;align-items:center;justify-content:center;color:var(--pink);font-size:12px;font-weight:800}
+.todo-state{margin-left:auto;flex:none;font-size:11.5px;font-weight:800;padding:3px 12px;border-radius:999px;align-self:center}
+.state-doing{color:var(--pink);background:#fff0f5;border:2px dashed #ffbcd4}
+.state-plan{color:var(--lav);background:#f4efff;border:2px dashed #d4c5ff}
+/* SECTION: glass */
+.card,.work-card,.contact-card,.learn-item,.tag,.chip,.toast,.menu-toggle{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+/* SECTION: footer */
+footer{margin-top:36px;padding:26px 0 40px;border-top:2px dashed var(--line);display:flex;justify-content:space-between;
+align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--soft)}
+/* SECTION: reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+/* SECTION: responsive */
+@media (max-width:900px){
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:none;box-shadow:0 0 50px rgba(92,74,85,.25)}
+.menu-toggle{display:flex;align-items:center;justify-content:center}
+main{margin-left:0}
+.hero{min-height:88vh;padding-top:92px}
+}
+@media (max-width:520px){.card{padding:22px 18px}.todo-state{display:none}.scroll-hint{display:none}}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-  <div class="bg-layer"></div>
-  <div class="bg-blobs">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+<!-- SECTION: background -->
+<div class="bg-layer"></div>
+<div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<span class="deco deco-1">♡</span><span class="deco deco-2">✦</span><span class="deco deco-3">❀</span><span class="deco deco-4">☁</span>
+
+<button class="menu-toggle" aria-label="打开菜单">🍰</button>
+<div class="sidebar-overlay"></div>
+
+<!-- SECTION: sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="avatar-mini-wrap"><div class="avatar-mini-inner"><span>A</span><img src="avatar.png" alt="Awen 头像" class="sidebar-avatar" data-avatar></div></div>
+    <a href="index.html" class="logo">Awen<span class="logo-sub">AWEN'S WORLD ♡</span></a>
   </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active"><span class="nav-ico">🏠</span>主页</a></li>
+    <li><a href="about.html"><span class="nav-ico">🍡</span>关于</a></li>
+    <li><a href="works.html"><span class="nav-ico">🎨</span>作品</a></li>
+    <li><a href="contact.html"><span class="nav-ico">💌</span>联系</a></li>
+  </ul>
+  <div class="sidebar-foot"><span class="status-dot"></span>小站慢慢长大中 🌱</div>
+</aside>
 
-  <button class="menu-toggle" aria-label="打开菜单">☰</button>
-  <div class="sidebar-overlay"></div>
-
-  <aside class="sidebar">
-    <div class="sidebar-header">
-      <img src="avatar.png" alt="Awen 头像" class="sidebar-avatar">
-      <a href="index.html" class="logo">Awen 🌸</a>
-    </div>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">🏠 主页</a></li>
-      <li><a href="about.html">🌷 关于</a></li>
-      <li><a href="works.html">🎨 作品</a></li>
-      <li><a href="contact.html">💌 联系</a></li>
-    </ul>
-  </aside>
-
-  <main>
+<main>
+  <div class="wrap">
+    <!-- SECTION: hero -->
     <div class="hero reveal">
-      <img src="avatar.png" alt="Awen 头像" class="avatar">
-      <h1>你好，我是 Awen</h1>
-      <p>一名正在探索互联网的初学者</p>
-      <span class="tag">学习中 · 建设中 · 持续更新</span>
+      <span class="hero-badge">🌸 呀，你来啦 (｡･ω･｡)</span>
+      <div class="avatar-ring">
+        <div class="avatar-core"><span>A</span><img src="avatar.png" alt="Awen 头像" class="avatar" data-avatar></div>
+        <span class="avatar-heart">♡</span>
+      </div>
+      <h1>你好，我是 <span class="grad">Awen</span></h1>
+      <p class="hero-type"><span id="typeText"></span><span class="caret"></span></p>
+      <div class="tag-row"><span class="tag">学习中</span><span class="tag">建设中</span><span class="tag">持续更新</span></div>
+      <div class="hero-meta"><span>💻 HTML / CSS / JS</span><span>🐙 GitHub Pages 托管</span><span>🌱 从零开始搭建</span></div>
+      <div class="scroll-hint">往下滑，还有小惊喜 ♡</div>
     </div>
 
+    <!-- SECTION: about-site -->
     <div class="section reveal">
-      <h2>🌸 关于这个网站</h2>
-      <p>这是我使用 HTML、CSS 和 GitHub Pages 搭建的个人网站。目前网站还在完善中，后续会陆续添加更多学习笔记、项目作品和个人分享。</p>
+      <div class="sec-label"><span class="sec-num">✿ 01</span><span class="sec-line"></span></div>
+      <div class="card">
+        <div class="card-head"><div class="card-ico">🍰</div><h2>这个小站是什么呀</h2></div>
+        <p>这是我使用 <strong>HTML、CSS 和 GitHub Pages</strong> 搭建的个人网站，也是我探索互联网的第一块自己的小天地。小站还在慢慢装修中，之后会陆续放上更多<strong>学习笔记、项目作品和个人分享</strong>。</p>
+        <div class="chip-row"><span class="chip">&lt;html&gt;</span><span class="chip">style.css</span><span class="chip">GitHub Pages</span><span class="chip">持续更新中</span></div>
+      </div>
     </div>
 
+    <!-- SECTION: now -->
     <div class="section reveal">
-      <h2>✨ 最近在做</h2>
-      <p>学习网页基础、配置 GitHub Pages、整理个人作品，并尝试把网站做得更完整、更美观。</p>
+      <div class="sec-label"><span class="sec-num">✿ 02</span><span class="sec-line"></span></div>
+      <div class="card">
+        <div class="card-head"><div class="card-ico">🧸</div><h2>最近在忙什么捏</h2></div>
+        <ul class="todo-list">
+          <li><span class="todo-check">✓</span>学习网页基础，搞懂 HTML 和 CSS 的每个细节<span class="todo-state state-doing">进行中</span></li>
+          <li><span class="todo-check">✓</span>配置 GitHub Pages，让网站稳定跑起来<span class="todo-state state-doing">进行中</span></li>
+          <li><span class="todo-check">✓</span>整理个人作品，把网站做得更完整、更美观<span class="todo-state state-plan">规划中</span></li>
+        </ul>
+      </div>
     </div>
-  </main>
 
-  <footer class="reveal">
-    <p>💖 © 2026 Awen 的个人网站 · 代码由 GitHub 托管 💖</p>
-  </footer>
+    <!-- SECTION: footer -->
+    <footer class="reveal"><p>© 2026 Awen 的小窝 · 用爱发电中 ♡</p><span>🐙 代码由 GitHub 托管</span></footer>
+  </div>
+</main>
 
-  <script>
-    const menuToggle = document.querySelector('.menu-toggle');
-    const sidebar = document.querySelector('.sidebar');
-    const overlay = document.querySelector('.sidebar-overlay');
-
-    function openSidebar() {
-      sidebar.classList.add('open');
-      overlay.classList.add('show');
-    }
-
-    function closeSidebar() {
-      sidebar.classList.remove('open');
-      overlay.classList.remove('show');
-    }
-
-    menuToggle.addEventListener('click', () => {
-      if (sidebar.classList.contains('open')) {
-        closeSidebar();
-      } else {
-        openSidebar();
+<script>
+/* SECTION: avatar-fallback */
+document.querySelectorAll('[data-avatar]').forEach(function(img){
+  function fb(){ img.style.display='none'; }
+  img.addEventListener('error',fb);
+  if(img.complete && img.naturalWidth===0){ fb(); }
+  img.style.position='absolute'; img.style.inset='0';
+});
+/* SECTION: sidebar */
+const menuToggle=document.querySelector('.menu-toggle');
+const sidebar=document.querySelector('.sidebar');
+const overlay=document.querySelector('.sidebar-overlay');
+function openSidebar(){sidebar.classList.add('open');overlay.classList.add('show');}
+function closeSidebar(){sidebar.classList.remove('open');overlay.classList.remove('show');}
+menuToggle.addEventListener('click',()=>{sidebar.classList.contains('open')?closeSidebar():openSidebar();});
+overlay.addEventListener('click',closeSidebar);
+/* SECTION: typewriter */
+const phrases=['一名正在探索互联网的初学者','正在一砖一瓦盖自己的网络小窝','今天也有在好好进步喔 ♡'];
+const typeEl=document.getElementById('typeText');
+let pi=0,ci=0,deleting=false;
+function tick(){
+  const text=phrases[pi];
+  if(!deleting){
+    ci++; typeEl.textContent=text.slice(0,ci);
+    if(ci===text.length){deleting=true;setTimeout(tick,2200);return;}
+    setTimeout(tick,90);
+  }else{
+    ci--; typeEl.textContent=text.slice(0,ci);
+    if(ci===0){deleting=false;pi=(pi+1)%phrases.length;setTimeout(tick,500);return;}
+    setTimeout(tick,35);
+  }
+}
+tick();
+/* SECTION: reveal */
+const revealElements=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  let delay=0;
+  const io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        const el=entry.target;
+        setTimeout(function(){el.classList.add('visible');},delay);
+        delay+=120; setTimeout(function(){delay=0;},400);
+        io.unobserve(el);
       }
     });
-
-    overlay.addEventListener('click', closeSidebar);
-
-    // 移动端点击导航后自动收起侧边栏
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', closeSidebar);
-    });
-
-    // 滚动渐显
-    const revealElements = document.querySelectorAll('.reveal');
-
-    function checkReveal() {
-      const trigger = window.innerHeight * 0.92;
-      revealElements.forEach((el, index) => {
-        const top = el.getBoundingClientRect().top;
-        if (top < trigger && !el.classList.contains('visible')) {
-          setTimeout(() => {
-            el.classList.add('visible');
-          }, index * 120);
-        }
-      });
-    }
-
-    window.addEventListener('scroll', checkReveal);
-    window.addEventListener('load', checkReveal);
-    checkReveal();
-  </script>
+  },{threshold:.12});
+  revealElements.forEach(function(el){io.observe(el);});
+}else{
+  revealElements.forEach(function(el){el.classList.add('visible');});
+}
+</script>
 </body>
 </html>
