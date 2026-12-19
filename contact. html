@@ -1,887 +1,336 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff8fc">
-  <title>联系 Awen</title>
-
-  <style>
-    :root {
-      --ink: #3f3752;
-      --muted: #8d849f;
-      --rose: #ff6fa5;
-      --pink: #ff9fc4;
-      --lav: #b8a7ff;
-      --mint: #9fe8d8;
-      --glass: rgba(255, 255, 255, .6);
-      --line: rgba(255, 255, 255, .78);
-      --shadow: 0 20px 60px rgba(98, 80, 140, .13);
-      --sidebar-w: 264px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "SF Pro Display", "PingFang SC", "Hiragino Sans GB",
-        "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      background: #fff8fc;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    /* ===== 背景层 ===== */
-    .bg-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(255, 182, 213, .48), transparent 34%),
-        radial-gradient(circle at 88% 12%, rgba(185, 167, 255, .34), transparent 32%),
-        radial-gradient(circle at 70% 85%, rgba(159, 232, 216, .28), transparent 36%),
-        linear-gradient(135deg, #fff9fc, #f7f2ff 48%, #f2fbff);
-    }
-
-    .bg-blobs {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: .58;
-      animation: drift 18s ease-in-out infinite alternate;
-    }
-
-    .blob-1 {
-      width: 420px;
-      height: 420px;
-      left: -120px;
-      top: -80px;
-      background: #ffb6d6;
-    }
-
-    .blob-2 {
-      width: 360px;
-      height: 360px;
-      right: -80px;
-      top: 18%;
-      background: #c7b9ff;
-      animation-delay: -6s;
-    }
-
-    .blob-3 {
-      width: 420px;
-      height: 420px;
-      left: 35%;
-      bottom: -180px;
-      background: #b8f2e6;
-      animation-delay: -12s;
-    }
-
-    @keyframes drift {
-      from {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-      to {
-        transform: translate3d(30px, -24px, 0) scale(1.08);
-      }
-    }
-
-    /* ===== 漂浮小装饰 ===== */
-    .cute-deco {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .cute-deco span {
-      position: absolute;
-      font-size: 20px;
-      opacity: .38;
-      filter: drop-shadow(0 4px 10px rgba(255, 111, 165, .15));
-      animation: floatDeco 9s ease-in-out infinite alternate;
-    }
-
-    .cute-deco span:nth-child(1) { top: 12%; left: 8%; }
-    .cute-deco span:nth-child(2) { top: 24%; right: 10%; animation-delay: -2s; }
-    .cute-deco span:nth-child(3) { bottom: 18%; left: 12%; animation-delay: -4s; }
-    .cute-deco span:nth-child(4) { bottom: 30%; right: 18%; animation-delay: -1s; }
-    .cute-deco span:nth-child(5) { top: 52%; left: 18%; animation-delay: -6s; }
-    .cute-deco span:nth-child(6) { top: 68%; right: 8%; animation-delay: -3s; }
-    .cute-deco span:nth-child(7) { top: 8%; left: 55%; animation-delay: -5s; }
-    .cute-deco span:nth-child(8) { bottom: 8%; left: 48%; animation-delay: -7s; }
-
-    @keyframes floatDeco {
-      to {
-        transform: translateY(-14px) rotate(8deg);
-      }
-    }
-
-    /* ===== 鼠标柔光 ===== */
-    .cursor-glow {
-      position: fixed;
-      left: 0;
-      top: 0;
-      z-index: 0;
-      width: 340px;
-      height: 340px;
-      margin: -170px 0 0 -170px;
-      border-radius: 50%;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(
-        circle,
-        rgba(255, 111, 165, .16),
-        rgba(184, 167, 255, .08) 40%,
-        transparent 68%
-      );
-      transition: opacity .3s ease;
-      will-change: transform;
-    }
-
-    /* ===== 侧边栏 ===== */
-    .sidebar {
-      position: fixed;
-      inset: 0 auto 0 0;
-      z-index: 30;
-      width: var(--sidebar-w);
-      padding: 28px 18px;
-      display: flex;
-      flex-direction: column;
-      background: rgba(255, 255, 255, .52);
-      border-right: 1px solid rgba(255, 255, 255, .8);
-      box-shadow: 12px 0 40px rgba(98, 80, 140, .06);
-      backdrop-filter: blur(24px) saturate(1.25);
-      -webkit-backdrop-filter: blur(24px) saturate(1.25);
-      transition: transform .35s cubic-bezier(.22, .8, .3, 1);
-    }
-
-    .sidebar-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 0 8px 22px;
-    }
-
-    .sidebar-avatar {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #fff;
-      border: 3px solid rgba(255, 255, 255, .9);
-      box-shadow: 0 10px 24px rgba(255, 111, 165, .22);
-    }
-
-    .logo {
-      font-family: Georgia, "Songti SC", "STSong", serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: .04em;
-      color: var(--ink);
-      text-decoration: none;
-      transition: color .2s ease;
-    }
-
-    .logo:hover {
-      color: var(--rose);
-    }
-
-    .nav-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 8px;
-    }
-
-    .nav-links a {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      color: #625a75;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: .95rem;
-      transition: background .25s ease, color .25s ease, transform .25s ease;
-    }
-
-    .nav-links a::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--pink), var(--lav));
-      opacity: .45;
-      box-shadow: 0 0 0 4px rgba(255, 143, 184, .08);
-      transition: opacity .25s ease, transform .25s ease;
-    }
-
-    .nav-links a:hover {
-      background: rgba(255, 255, 255, .7);
-      color: var(--ink);
-      transform: translateX(2px);
-    }
-
-    .nav-links a.active {
-      color: #d94d86;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 143, 184, .18),
-        rgba(184, 167, 255, .18)
-      );
-      box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, .86),
-        0 8px 20px rgba(255, 111, 165, .1);
-    }
-
-    .nav-links a.active::before {
-      opacity: 1;
-      transform: scale(1.1);
-    }
-
-    /* ===== 移动端菜单按钮 ===== */
-    .menu-toggle {
-      display: none;
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 50;
-      width: 46px;
-      height: 46px;
-      place-items: center;
-      border: 1px solid rgba(255, 255, 255, .85);
-      border-radius: 16px;
-      background: rgba(255, 255, 255, .72);
-      color: var(--ink);
-      font-size: 20px;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(98, 80, 140, .14);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    .sidebar-overlay {
-      display: none;
-    }
-
-    /* ===== 主内容 ===== */
-    main {
-      position: relative;
-      z-index: 1;
-      margin-left: var(--sidebar-w);
-      padding: 56px 28px 96px;
-    }
-
-    .hero,
-    .section,
-    footer {
-      width: min(820px, 100%);
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero {
-      padding: 20px 0 40px;
-      text-align: center;
-    }
-
-    .avatar {
-      display: block;
-      width: 126px;
-      height: 126px;
-      margin: 0 auto 22px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #fff;
-      border: 6px solid rgba(255, 255, 255, .9);
-      box-shadow:
-        0 22px 48px rgba(255, 111, 165, .24),
-        0 0 0 12px rgba(255, 255, 255, .22),
-        0 0 0 13px rgba(255, 143, 184, .12);
-      animation: floatAvatar 6s ease-in-out infinite;
-    }
-
-    @keyframes floatAvatar {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-8px);
-      }
-    }
-
-    .hero h1 {
-      margin: 0 0 10px;
-      font-family: Georgia, "Songti SC", "STSong", serif;
-      font-size: clamp(2.2rem, 5vw, 3.45rem);
-      line-height: 1.12;
-      letter-spacing: .03em;
-      color: var(--ink);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, .9);
-    }
-
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1rem;
-      letter-spacing: .02em;
-    }
-
-    .section {
-      margin-bottom: 22px;
-      padding: 30px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: var(--glass);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(22px) saturate(1.2);
-      -webkit-backdrop-filter: blur(22px) saturate(1.2);
-    }
-
-    .section h2 {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 18px;
-      color: var(--ink);
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: .08em;
-    }
-
-    .section h2::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--rose), var(--lav));
-      box-shadow: 0 0 0 5px rgba(255, 143, 184, .12);
-    }
-
-    .section p {
-      margin: 0;
-      color: #6f6682;
-      line-height: 1.8;
-    }
-
-    /* ===== 联系列表 ===== */
-    .contact-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 12px;
-    }
-
-    .contact-list li {
-      position: relative;
-      display: grid;
-      grid-template-columns: 44px minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      border: 1px solid rgba(255, 255, 255, .78);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, .55);
-      box-shadow: 0 8px 22px rgba(98, 80, 140, .06);
-      transition:
-        transform .25s ease,
-        box-shadow .25s ease,
-        background .25s ease,
-        border-color .25s ease;
-    }
-
-    .contact-list li::before {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      color: #d94d86;
-      font-size: 16px;
-      font-weight: 800;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 143, 184, .2),
-        rgba(184, 167, 255, .2)
-      );
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85);
-    }
-
-    .contact-list li:nth-child(1)::before { content: "✉"; }
-    .contact-list li:nth-child(2)::before { content: "⌘"; }
-    .contact-list li:nth-child(3)::before { content: "微"; }
-    .contact-list li:nth-child(4)::before { content: "Q"; }
-    .contact-list li:nth-child(5)::before { content: "▶"; }
-
-    .contact-list li::after {
-      content: "↗";
-      color: #b2a8c4;
-      font-size: 18px;
-      transition: transform .25s ease, color .25s ease;
-    }
-
-    .contact-list li:has(#copy-wechat)::after,
-    .contact-list li:has(#copy-qq)::after {
-      content: "⧉";
-    }
-
-    .contact-list li:hover {
-      transform: translateY(-3px);
-      background: rgba(255, 255, 255, .8);
-      border-color: rgba(255, 143, 184, .34);
-      box-shadow: 0 16px 34px rgba(98, 80, 140, .12);
-    }
-
-    .contact-list li:hover::after {
-      color: var(--rose);
-      transform: translate(2px, -2px);
-    }
-
-    .contact-list strong {
-      display: block;
-      margin-bottom: 2px;
-      color: var(--muted);
-      font-size: .76rem;
-      letter-spacing: .08em;
-    }
-
-    .contact-list a {
-      color: var(--ink);
-      font-weight: 600;
-      text-decoration: none;
-      word-break: break-all;
-      transition: color .2s ease;
-    }
-
-    .contact-list a:hover {
-      color: #d94d86;
-    }
-
-    /* ===== 页脚 ===== */
-    footer {
-      padding: 28px 0 0;
-      text-align: center;
-      color: #9a91aa;
-      font-size: .84rem;
-      line-height: 1.8;
-    }
-
-    /* ===== 滚动出现动画 ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition:
-        opacity .8s cubic-bezier(.22, .8, .3, 1),
-        transform .8s cubic-bezier(.22, .8, .3, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* ===== Toast ===== */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      z-index: 100;
-      max-width: min(90vw, 520px);
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: rgba(63, 55, 82, .88);
-      color: #fff;
-      font-size: .88rem;
-      letter-spacing: .02em;
-      text-align: center;
-      box-shadow: 0 14px 36px rgba(63, 55, 82, .28);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      opacity: 0;
-      pointer-events: none;
-      transform: translate(-50%, 16px);
-      transition: opacity .3s ease, transform .3s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    /* ===== 响应式 ===== */
-    @media (max-width: 900px) {
-      .menu-toggle {
-        display: grid;
-      }
-
-      .sidebar {
-        width: min(84vw, 300px);
-        transform: translateX(-105%);
-      }
-
-      .sidebar.open {
-        transform: translateX(0);
-      }
-
-      .sidebar-overlay {
-        display: block;
-        position: fixed;
-        inset: 0;
-        z-index: 25;
-        background: rgba(63, 55, 82, .24);
-        backdrop-filter: blur(3px);
-        -webkit-backdrop-filter: blur(3px);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity .3s ease;
-      }
-
-      .sidebar-overlay.show {
-        opacity: 1;
-        pointer-events: auto;
-      }
-
-      main {
-        margin-left: 0;
-        padding: 86px 18px 76px;
-      }
-
-      .section {
-        padding: 24px 18px;
-        border-radius: 24px;
-      }
-
-      .contact-list li {
-        grid-template-columns: 40px minmax(0, 1fr) auto;
-        gap: 12px;
-        padding: 12px;
-      }
-
-      .contact-list li::before {
-        width: 40px;
-        height: 40px;
-        border-radius: 13px;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .cute-deco span:nth-child(n+5) {
-        display: none;
-      }
-
-      .hero {
-        padding-bottom: 28px;
-      }
-
-      .avatar {
-        width: 104px;
-        height: 104px;
-      }
-
-      .contact-list li {
-        grid-template-columns: 38px minmax(0, 1fr);
-      }
-
-      .contact-list li::after {
-        display: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: .001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .001ms !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>联系 Awen</title>
+<style>
+/* SECTION: base */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff6f9;--card:rgba(255,255,255,.55);--line:#ffd9e6;--ink:#5c4a55;--soft:#a68d99;
+--pink:#ff85ab;--peach:#ffb38a;--mint:#6cc9a8;--lav:#b79cff;
+--grad:linear-gradient(100deg,#ff85ab,#ffb38a 50%,#b79cff);--side:240px}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Yuanti SC","YouYuan","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.8;min-height:100vh;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit;border:none;background:none}
+::selection{background:#ffd6e7}
+/* SECTION: background */
+.bg-layer{position:fixed;inset:0;z-index:-3;background:
+radial-gradient(ellipse 70% 50% at 80% 0%,#ffe9f2,transparent 60%),
+radial-gradient(ellipse 60% 50% at 0% 100%,#eaf7f1,transparent 60%),var(--bg)}
+.bg-blobs{position:fixed;inset:0;z-index:-2;pointer-events:none;filter:blur(60px);opacity:.9}
+.blob{position:absolute;border-radius:50%}
+.blob-1{width:40vmax;height:40vmax;left:-12vmax;top:-12vmax;background:radial-gradient(circle,#ffd6e7,transparent 65%);animation:drift1 20s ease-in-out infinite alternate}
+.blob-2{width:34vmax;height:34vmax;right:-10vmax;top:20vh;background:radial-gradient(circle,#e6ddff,transparent 65%);animation:drift2 26s ease-in-out infinite alternate}
+.blob-3{width:28vmax;height:28vmax;left:26vw;bottom:-12vmax;background:radial-gradient(circle,#d4f5e9,transparent 65%);animation:drift3 30s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+@keyframes drift2{to{transform:translate(-6vmax,-5vmax) scale(.92)}}
+@keyframes drift3{to{transform:translate(5vmax,-7vmax) scale(1.12)}}
+.deco{position:fixed;z-index:-1;pointer-events:none;opacity:.5;animation:bob 5s ease-in-out infinite alternate;font-size:30px}
+.deco-1{left:6%;top:18%;color:var(--pink)}
+.deco-2{right:8%;top:30%;color:var(--lav);animation-delay:1.2s;font-size:24px}
+.deco-3{left:14%;bottom:14%;color:var(--mint);animation-delay:2s;font-size:26px}
+.deco-4{right:14%;bottom:22%;color:var(--peach);animation-delay:.6s}
+@keyframes bob{to{transform:translateY(-16px) rotate(8deg)}}
+/* SECTION: sidebar */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:60;display:flex;flex-direction:column;padding:26px 18px;
+background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+border-right:2px dashed var(--line);transition:transform .3s}
+.sidebar-header{display:flex;align-items:center;gap:12px;padding:4px 6px 20px;border-bottom:2px dashed var(--line)}
+.avatar-mini-wrap{position:relative;width:46px;height:46px;flex:none;border-radius:50%;padding:3px;background:var(--grad)}
+.avatar-mini-inner{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;
+display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--pink)}
+.sidebar-avatar{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.logo{font-size:20px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-sub{display:block;font-size:10px;letter-spacing:2px;color:var(--soft);-webkit-text-fill-color:var(--soft)}
+.nav-links{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.nav-links a{display:flex;align-items:center;gap:10px;padding:11px 16px;min-height:46px;border-radius:999px;
+color:var(--soft);font-size:15px;font-weight:700;border:2px solid transparent;transition:all .2s}
+.nav-links a:hover{color:var(--pink);background:#fff0f5}
+.nav-links a.active{color:#fff;background:var(--grad);box-shadow:0 4px 0 #ffc3d8}
+.nav-ico{font-size:17px}
+.sidebar-foot{margin-top:auto;padding:14px 6px 0;border-top:2px dashed var(--line);font-size:12px;color:var(--soft)}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:6px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:70;width:46px;height:46px;border-radius:16px;font-size:19px;
+background:rgba(255,255,255,.7);border:2px solid var(--line);box-shadow:0 4px 0 #ffe3ee}
+.sidebar-overlay{display:none;position:fixed;inset:0;z-index:55;background:rgba(92,74,85,.35);opacity:0;transition:opacity .3s}
+.sidebar-overlay.show{display:block;opacity:1}
+/* SECTION: layout */
+main{margin-left:var(--side);padding:0 clamp(20px,5vw,60px)}
+.wrap{max-width:860px;margin:0 auto}
+/* SECTION: hero */
+.hero{padding:90px 0 24px;display:flex;flex-direction:column;align-items:flex-start}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--pink);
+border:2px dashed #ffbcd4;border-radius:999px;padding:6px 16px;background:#fff0f5;margin-bottom:22px}
+.avatar-ring{position:relative;width:96px;height:96px;margin-bottom:20px}
+.avatar-ring::before{content:"";position:absolute;inset:-4px;border-radius:50%;
+background:conic-gradient(from 0deg,#ff85ab,#ffb38a,#b79cff,#7fd8be,#ff85ab);animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar-core{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff;
+display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:var(--pink);border:3px solid var(--bg)}
+.avatar{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.3}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:8px;font-size:clamp(15px,2.2vw,18px);color:var(--soft)}
+/* SECTION: cards */
+.section{padding:24px 0}
+.sec-label{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-num{font-size:13px;font-weight:800;color:var(--pink);letter-spacing:2px}
+.sec-line{flex:1;border-top:2px dashed var(--line)}
+.card{position:relative;border-radius:26px;padding:28px;background:var(--card);border:2px solid var(--line);
+box-shadow:0 6px 0 #ffe3ee;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 10px 0 #ffe3ee}
+.card h2{font-size:21px;font-weight:800;margin-bottom:10px}
+.card p{color:var(--soft);font-size:15.5px}
+/* SECTION: contact-grid */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.contact-card{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;
+border-radius:26px;padding:22px;min-width:0;background:var(--card);border:2px solid var(--line);
+box-shadow:0 6px 0 #ffe3ee;transition:transform .25s,box-shadow .25s,border-color .25s}
+.contact-card:hover{transform:translateY(-4px) rotate(.5deg);box-shadow:0 10px 0 #ffe3ee;border-color:#ffbcd4}
+.contact-ico{width:46px;height:46px;border-radius:16px;margin-bottom:10px;flex:none;background:#fff0f5;
+border:2px dashed #ffbcd4;display:flex;align-items:center;justify-content:center;font-size:22px}
+.contact-label{font-size:12.5px;font-weight:800;letter-spacing:1.5px;color:var(--soft)}
+.contact-value{font-size:16px;font-weight:800;word-break:break-all}
+.contact-hint{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--pink)}
+/* SECTION: toast */
+.toast{position:fixed;left:50%;bottom:34px;z-index:120;transform:translate(-50%,20px);
+max-width:min(90vw,440px);padding:13px 24px;border-radius:999px;font-size:14.5px;font-weight:700;
+background:rgba(255,255,255,.72);border:2px solid #ffbcd4;color:var(--ink);box-shadow:0 6px 0 #ffe3ee;
+opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ok{color:var(--mint);margin-right:6px}
+/* SECTION: glass */
+.card,.work-card,.contact-card,.learn-item,.tag,.chip,.toast,.menu-toggle{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+/* SECTION: footer */
+footer{margin-top:36px;padding:26px 0 40px;border-top:2px dashed var(--line);display:flex;justify-content:space-between;
+align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--soft)}
+/* SECTION: reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+/* SECTION: responsive */
+@media (max-width:900px){
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:none;box-shadow:0 0 50px rgba(92,74,85,.25)}
+.menu-toggle{display:flex;align-items:center;justify-content:center}
+main{margin-left:0}
+.hero{padding-top:88px}
+}
+@media (max-width:520px){.card{padding:22px 18px}.contact-card{padding:18px}}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.reveal{opacity:1;transform:none}
+}
+</style>
 </head>
-
 <body>
-  <!-- 背景层 -->
-  <div class="bg-layer"></div>
-  <div class="bg-blobs">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+<!-- SECTION: background -->
+<div class="bg-layer"></div>
+<div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<span class="deco deco-1">♡</span><span class="deco deco-2">✦</span><span class="deco deco-3">❀</span><span class="deco deco-4">☁</span>
+
+<button class="menu-toggle" aria-label="打开菜单">🍰</button>
+<div class="sidebar-overlay"></div>
+
+<!-- SECTION: sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="avatar-mini-wrap"><div class="avatar-mini-inner"><span>A</span><img src="avatar.png" alt="Awen 头像" class="sidebar-avatar" data-avatar></div></div>
+    <a href="index.html" class="logo">Awen<span class="logo-sub">AWEN'S WORLD ♡</span></a>
   </div>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="nav-ico">🏠</span>主页</a></li>
+    <li><a href="about.html"><span class="nav-ico">🍡</span>关于</a></li>
+    <li><a href="works.html"><span class="nav-ico">🎨</span>作品</a></li>
+    <li><a href="contact.html" class="active"><span class="nav-ico">💌</span>联系</a></li>
+  </ul>
+  <div class="sidebar-foot"><span class="status-dot"></span>小站慢慢长大中 🌱</div>
+</aside>
 
-  <!-- 漂浮小装饰 -->
-  <div class="cute-deco" aria-hidden="true">
-    <span>✨</span>
-    <span>🌸</span>
-    <span>💗</span>
-    <span>⭐</span>
-    <span>🍬</span>
-    <span>🌷</span>
-    <span>🎀</span>
-    <span>🧁</span>
-  </div>
-
-  <!-- 鼠标柔光 -->
-  <div class="cursor-glow" aria-hidden="true"></div>
-
-  <button class="menu-toggle" aria-label="打开菜单">☰</button>
-  <div class="sidebar-overlay"></div>
-
-  <aside class="sidebar">
-    <div class="sidebar-header">
-      <img src="avatar.png" alt="Awen 头像" class="sidebar-avatar">
-      <a href="index.html" class="logo">Awen ✿</a>
-    </div>
-
-    <ul class="nav-links">
-      <li><a href="index.html">主页</a></li>
-      <li><a href="about.html">关于</a></li>
-      <li><a href="works.html">作品</a></li>
-      <li><a href="contact.html" class="active">联系</a></li>
-    </ul>
-  </aside>
-
-  <main>
+<main>
+  <div class="wrap">
+    <!-- SECTION: hero -->
     <div class="hero reveal">
-      <img src="avatar.png" alt="Awen 头像" class="avatar">
-      <h1>联系我</h1>
-      <p>欢迎通过以下方式找到我～ (｡･ω･｡)ﾉ♡</p>
+      <span class="hero-badge">💌 来找我玩呀 (๑•̀ㅂ•́)و</span>
+      <div class="avatar-ring"><div class="avatar-core"><span>A</span><img src="avatar.png" alt="Awen 头像" class="avatar" data-avatar></div></div>
+      <h1>联系<span class="grad">我</span></h1>
+      <p>顺着下面的小路，就能找到我啦</p>
     </div>
 
+    <!-- SECTION: contact-list -->
     <div class="section reveal">
-      <h2>联系方式</h2>
-      <ul class="contact-list">
-        <li>
-          <strong>邮箱：</strong>
-          <a href="mailto:Yinquwen@hotmail.com">Yinquwen@hotmail.com</a>
-        </li>
-
-        <li>
-          <strong>GitHub：</strong>
-          <a href="https://github.com/Awen89793" target="_blank" rel="noopener">
-            Awen89793
-          </a>
-        </li>
-
-        <li>
-          <strong>微信：</strong>
-          <a href="javascript:void(0);" id="copy-wechat" data-clipboard-text="Awen18127604795">
-            Awen18127604795（点击复制并打开微信）
-          </a>
-        </li>
-
-        <li>
-          <strong>QQ：</strong>
-          <a href="javascript:void(0);" id="copy-qq" data-clipboard-text="3153721700">
-            3153721700（点击复制并打开 QQ）
-          </a>
-        </li>
-
-        <li>
-          <strong>B站：</strong>
-          <a href="https://space.bilibili.com/3546957062605470" target="_blank" rel="noopener">
-            休比-文A（点击访问主页）
-          </a>
-        </li>
-      </ul>
+      <div class="sec-label"><span class="sec-num">✿ 01</span><span class="sec-line"></span></div>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:Yinquwen@hotmail.com">
+          <span class="contact-ico">📮</span>
+          <span class="contact-label">邮箱</span>
+          <span class="contact-value">Yinquwen@hotmail.com</span>
+          <span class="contact-hint">点击发送邮件 →</span>
+        </a>
+        <a class="contact-card" href="https://github.com/Awen89793" target="_blank" rel="noopener">
+          <span class="contact-ico">🐙</span>
+          <span class="contact-label">GITHUB</span>
+          <span class="contact-value">Awen89793</span>
+          <span class="contact-hint">点击访问主页 →</span>
+        </a>
+        <button class="contact-card" id="copy-wechat" data-clipboard-text="Awen18127604795">
+          <span class="contact-ico">💬</span>
+          <span class="contact-label">微信</span>
+          <span class="contact-value">Awen18127604795</span>
+          <span class="contact-hint">点我复制，去微信找我玩 ♡</span>
+        </button>
+        <button class="contact-card" id="copy-qq" data-clipboard-text="3153721700">
+          <span class="contact-ico">🐧</span>
+          <span class="contact-label">QQ</span>
+          <span class="contact-value">3153721700</span>
+          <span class="contact-hint">点我复制，去QQ找我玩 ♡</span>
+        </button>
+        <a class="contact-card" href="https://space.bilibili.com/3546957062605470" target="_blank" rel="noopener">
+          <span class="contact-ico">📺</span>
+          <span class="contact-label">B站</span>
+          <span class="contact-value">休比-文A</span>
+          <span class="contact-hint">点击访问主页 →</span>
+        </a>
+      </div>
     </div>
 
+    <!-- SECTION: message -->
     <div class="section reveal">
-      <h2>留言</h2>
-      <p>
-        如果你有建议或想交流的内容，可以通过上面的方式联系我，我会尽快回复哒～
-      </p>
+      <div class="sec-label"><span class="sec-num">✿ 02</span><span class="sec-line"></span></div>
+      <div class="card">
+        <h2>悄悄话 🍰</h2>
+        <p>有悄悄话想对我说？通过上面的方式联系我，我会尽快回复你喔～</p>
+      </div>
     </div>
-  </main>
 
-  <footer class="reveal">
-    <p>© 2026 Awen 的个人网站<br>代码由 GitHub 托管</p>
-  </footer>
+    <!-- SECTION: footer -->
+    <footer class="reveal"><p>© 2026 Awen 的小窝 · 用爱发电中 ♡</p><span>🐙 代码由 GitHub 托管</span></footer>
+  </div>
+</main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- SECTION: toast-el -->
+<div class="toast" id="toast"></div>
 
-  <script>
-    // ===== 侧边栏控制 =====
-    const menuToggle = document.querySelector('.menu-toggle');
-    const sidebar = document.querySelector('.sidebar');
-    const overlay = document.querySelector('.sidebar-overlay');
-
-    function openSidebar() {
-      sidebar.classList.add('open');
-      overlay.classList.add('show');
-      document.body.style.overflow = 'hidden';
+<script>
+/* SECTION: avatar-fallback */
+document.querySelectorAll('[data-avatar]').forEach(function(img){
+  function fb(){ img.style.display='none'; }
+  img.addEventListener('error',fb);
+  if(img.complete && img.naturalWidth===0){ fb(); }
+  img.style.position='absolute'; img.style.inset='0';
+});
+/* SECTION: sidebar */
+const menuToggle=document.querySelector('.menu-toggle');
+const sidebar=document.querySelector('.sidebar');
+const overlay=document.querySelector('.sidebar-overlay');
+function openSidebar(){sidebar.classList.add('open');overlay.classList.add('show');}
+function closeSidebar(){sidebar.classList.remove('open');overlay.classList.remove('show');}
+menuToggle.addEventListener('click',()=>{sidebar.classList.contains('open')?closeSidebar():openSidebar();});
+overlay.addEventListener('click',closeSidebar);
+/* SECTION: toast */
+const toastEl=document.getElementById('toast');
+let toastTimer=null;
+function showToast(msg,ok){
+  toastEl.textContent='';
+  if(ok){
+    const mark=document.createElement('span');
+    mark.className='ok'; mark.textContent='✓';
+    toastEl.appendChild(mark);
+  }
+  toastEl.appendChild(document.createTextNode(msg));
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2600);
+}
+/* SECTION: copy-and-open */
+document.getElementById('copy-wechat').addEventListener('click',function(){
+  const id=this.getAttribute('data-clipboard-text');
+  handleCopyAndOpen(id,['weixin://'],'微信');
+});
+document.getElementById('copy-qq').addEventListener('click',function(){
+  const id=this.getAttribute('data-clipboard-text');
+  const isMobile=/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  // 移动端：先试 WPA 聊天直达，失败退回仅打开 QQ；桌面端：tencent 协议
+  const schemes=isMobile
+    ?['mqqwpa://im/chat?chat_type=wpa&uin='+id+'&version=1&src_type=web','mqq://']
+    :['tencent://message/?uin='+id+'&Site=个人网站&Menu=yes'];
+  handleCopyAndOpen(id,schemes,'QQ');
+});
+function handleCopyAndOpen(text,schemes,appName){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){
+      showSuccessAndOpen(schemes,appName);
+    }).catch(function(){
+      fallbackCopy(text,schemes,appName);
+    });
+  }else{
+    fallbackCopy(text,schemes,appName);
+  }
+}
+function fallbackCopy(text,schemes,appName){
+  const input=document.createElement('input');
+  input.style.position='fixed'; input.style.opacity='0';
+  document.body.appendChild(input);
+  input.value=text; input.select();
+  try{
+    document.execCommand('copy');
+    showSuccessAndOpen(schemes,appName);
+  }catch(err){
+    showToast('复制失败，请手动长按复制：'+text,false);
+  }
+  document.body.removeChild(input);
+}
+function showSuccessAndOpen(schemes,appName){
+  showToast(appName+'号已经复制好啦，正在打开'+appName+'…',true);
+  setTimeout(function(){tryOpenApp(schemes,appName);},400);
+}
+// 依次尝试唤起链接：页面成功切走则停止；1.5 秒内没切走就换下一个；全部失败给手动指引
+function tryOpenApp(schemes,appName){
+  let idx=0;
+  function attempt(){
+    if(idx>=schemes.length){
+      showToast(appName+'号已复制好，手动打开'+appName+'粘贴搜索，就能找到我啦',false);
+      return;
     }
-
-    function closeSidebar() {
-      sidebar.classList.remove('open');
-      overlay.classList.remove('show');
-      document.body.style.overflow = '';
-    }
-
-    menuToggle.addEventListener('click', () => {
-      sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
-    });
-
-    overlay.addEventListener('click', closeSidebar);
-
-    document.querySelectorAll('.nav-links a').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth <= 900) closeSidebar();
-      });
-    });
-
-    // ===== 滚动出现动画 =====
-    const revealElements = document.querySelectorAll('.reveal');
-
-    function checkReveal() {
-      const trigger = window.innerHeight * 0.92;
-
-      revealElements.forEach((el, index) => {
-        if (el.classList.contains('visible') || el.dataset.revealing) return;
-
-        const top = el.getBoundingClientRect().top;
-
-        if (top < trigger) {
-          el.dataset.revealing = '1';
-
-          setTimeout(() => {
-            el.classList.add('visible');
-            delete el.dataset.revealing;
-          }, index * 120);
-        }
-      });
-    }
-
-    window.addEventListener('scroll', checkReveal, { passive: true });
-    window.addEventListener('load', checkReveal);
-    setTimeout(checkReveal, 100);
-
-    // ===== 鼠标柔光跟随 =====
-    const glow = document.querySelector('.cursor-glow');
-    let glowRaf = null;
-
-    document.addEventListener('mousemove', (e) => {
-      glow.style.opacity = '1';
-      cancelAnimationFrame(glowRaf);
-
-      glowRaf = requestAnimationFrame(() => {
-        glow.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-      });
-    });
-
-    document.addEventListener('mouseleave', () => {
-      glow.style.opacity = '0';
-    });
-
-    // ===== Toast 提示 =====
-    const toast = document.getElementById('toast');
-    let toastTimer = null;
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add('show');
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2400);
-    }
-
-    // ===== 复制并唤起 App =====
-    document.getElementById('copy-wechat').addEventListener('click', function () {
-      const id = this.getAttribute('data-clipboard-text');
-      handleCopyAndOpen(id, 'weixin://', '微信');
-    });
-
-    document.getElementById('copy-qq').addEventListener('click', function () {
-      const id = this.getAttribute('data-clipboard-text');
-      const isMobile =
-        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-          navigator.userAgent
-        );
-
-      const scheme = isMobile
-        ? 'mqq://im/chat?chat_type=wpa&uin=' + id + '&version=1&src_type=web'
-        : 'tencent://message/?uin=' + id + '&Site=个人网站&Menu=yes';
-
-      handleCopyAndOpen(id, scheme, 'QQ');
-    });
-
-    function handleCopyAndOpen(text, scheme, appName) {
-      copyText(text).then((ok) => {
-        if (!ok) {
-          showToast('复制失败，请手动复制：' + text);
-          return;
-        }
-
-        showToast(appName + '号已复制，正在尝试打开 ' + appName + '…');
-
-        setTimeout(() => {
-          window.location.href = scheme;
-        }, 350);
-      });
-    }
-
-    function copyText(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        return navigator.clipboard
-          .writeText(text)
-          .then(() => true)
-          .catch(() => fallbackCopy(text));
+    const scheme=schemes[idx++];
+    let opened=false;
+    function onHide(){ if(document.visibilityState==='hidden'){opened=true;} }
+    function onBlur(){ opened=true; }
+    document.addEventListener('visibilitychange',onHide);
+    window.addEventListener('pagehide',onBlur);
+    window.addEventListener('blur',onBlur);
+    window.location.href=scheme;
+    setTimeout(function(){
+      document.removeEventListener('visibilitychange',onHide);
+      window.removeEventListener('pagehide',onBlur);
+      window.removeEventListener('blur',onBlur);
+      if(!opened && document.visibilityState==='visible'){attempt();}
+    },1500);
+  }
+  attempt();
+}
+/* SECTION: reveal */
+const revealElements=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  let delay=0;
+  const io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        const el=entry.target;
+        setTimeout(function(){el.classList.add('visible');},delay);
+        delay+=120; setTimeout(function(){delay=0;},400);
+        io.unobserve(el);
       }
-
-      return Promise.resolve(fallbackCopy(text));
-    }
-
-    function fallbackCopy(text) {
-      const input = document.createElement('textarea');
-      input.value = text;
-      input.setAttribute('readonly', '');
-      input.style.position = 'fixed';
-      input.style.top = '-9999px';
-      input.style.opacity = '0';
-
-      document.body.appendChild(input);
-      input.select();
-
-      let ok = false;
-
-      try {
-        ok = document.execCommand('copy');
-      } catch (err) {
-        ok = false;
-      }
-
-      document.body.removeChild(input);
-      return ok;
-    }
-  </script>
+    });
+  },{threshold:.12});
+  revealElements.forEach(function(el){io.observe(el);});
+}else{
+  revealElements.forEach(function(el){el.classList.add('visible');});
+}
+</script>
 </body>
 </html>
